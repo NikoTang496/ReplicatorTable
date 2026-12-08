@@ -26,4 +26,4 @@ desktop.ini
 *.tmp
 
 # 归档的源码压缩包（体积大，归档放 release 附件）
-release/archive/*.zip
+release/archive/**/*.zip
