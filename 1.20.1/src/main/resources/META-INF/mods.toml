@@ -6,6 +6,8 @@ modId="replicatortable"
 version="0.1.2"
 displayName="Replicator Table"
 logoFile="icon.png"
+displayURL="https://github.com/NikoTang496/ReplicatorTable"
+issueTrackerURL="https://github.com/NikoTang496/ReplicatorTable/issues"
 description='''
 单件复制的工作方块：放入样机、消耗经验等级，得到一件 NBT 完全一致的复制品。
 '''

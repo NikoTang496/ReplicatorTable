@@ -1,0 +1,82 @@
+name: 崩溃 / 功能异常
+description: 报告复制台的崩溃、报错或行为异常
+labels: [ bug ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认：模组版本、Minecraft 版本、加载器版本准确填写，并附上完整日志。
+        日志位置：`.minecraft/logs/latest.log`；崩溃还会额外生成 `crash-reports/crash-*.txt`。
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: 复制台版本
+      placeholder: 0.1.2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mc-version
+    attributes:
+      label: Minecraft 版本
+      options:
+        - 1.12.2
+        - 1.20.1
+    validations:
+      required: true
+
+  - type: input
+    id: loader
+    attributes:
+      label: 加载器版本
+      placeholder: Forge 14.23.5.2860 / Forge 47.4.29
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 期望行为与实际行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 放下复制台
+        2. 放入……
+        3. 点击箭头
+        4. 出现……
+    validations:
+      required: true
+
+  - type: input
+    id: mod-list
+    attributes:
+      label: 相关模组列表
+      description: 至少列出与本次操作相关的模组（如拔刀剑、拆解台），或附 mods 文件夹截图
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 粘贴 latest.log 的尾部（含报错栈）
+      render: text
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已确认只装了一个版本的复制台 jar
+          required: true
+        - label: 已确认 gameDir 下没有旧版本残留
+          required: false

@@ -1,0 +1,50 @@
+# 构建说明
+
+两个版本的工程放在同一仓库的两个目录里，构建方式不同。
+
+## 1.20.1（Forge 47.4.29）
+
+标准 ForgeGradle 6 工程，CI 会自动构建。
+
+```bash
+cd 1.20.1
+gradle build --no-daemon
+# 产物：build/libs/ReplicatorTable-1.20.1-<version>.jar
+```
+
+要求：JDK 17、Gradle 8.7（`build.gradle` 里用 `mappings channel: 'official', version: '1.20.1'`）。
+
+> 若 `maven.minecraftforge.net` 很慢，可先手动把
+> `forge-1.20.1-47.4.29-userdev.jar`、`mcp_config-1.20.1-*.zip`、`client-1.20.1-*-srg.jar`
+> 预热到 `~/.gradle/caches/forge_gradle/maven_downloader/` 对应坐标目录。
+
+## 1.12.2（Forge 14.23.5.2860）
+
+这套工程用的是**离线 javac + SpecialSource 重映射**，没有走 Gradle，原因见下：
+
+1. 1.12.2 的 MCP 环境由 MDK 生成，本项目在本地保留了一份
+   `client-compat-mcp.jar`（MCP 命名、已带 Forge 补丁）+ `forge-mcp2.jar`；
+2. 代码按 MCP 名写，编译后用 `mcp2srg.srg` 把引用改写成 SRG 名，运行时才能对上；
+3. 继承成员（`EntityLivingBase.getHorizontalFacing`、`BlockPos.getX` 等）在映射表里没有 owner 别名，
+   需要在 `lib/extra.srg` 里补，否则运行时会 `NoSuchMethodError`。
+
+```powershell
+# 需要：JDK 8、client-compat-mcp.jar / forge-mcp2.jar、SpecialSource、mcp2srg.srg
+powershell -ExecutionPolicy Bypass -File 1.12.2/build.ps1
+# 产物：1.12.2/dist/ReplicatorTable-1.12.2-<version>.jar
+```
+
+`build.ps1` 里的路径是本机绝对路径（`D:\...\port\jdk8` 等），换机器需要改开头的 `$jdk` / `$port` 变量。
+
+### 为什么没上 CI
+
+这套链依赖本地预置的 MCP/Forge jar（共约 15 MB，不适合入库）。如果要改成 CI 可构建，
+可以给 1.12.2 单独写一份 ForgeGradle 2.3 + Gradle 4.10 的 `build.gradle`，让 FG 自动完成
+deobf/重映射；目前尚未迁移。
+
+## 打包检查清单
+
+- `mods.toml` / `mcmod.info` 里的 `version` 与文件名一致
+- `icon.png`、`LICENSE.txt` 在 jar 根目录
+- `blockstate` 的模型路径：1.12.2 不带 `block/`，1.20.1 必须带
+- 装进客户端跑一遍：放置、开界面、复制、Shift 搬运、关界面退货

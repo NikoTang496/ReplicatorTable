@@ -1,5 +1,9 @@
 # 复制台 · ReplicatorTable
 
+[![build](https://github.com/NikoTang496/ReplicatorTable/actions/workflows/build.yml/badge.svg)](https://github.com/NikoTang496/ReplicatorTable/actions/workflows/build.yml)
+
+仓库：<https://github.com/NikoTang496/ReplicatorTable>　问题反馈：[Issues](https://github.com/NikoTang496/ReplicatorTable/issues)
+
 一个单件复制的工作方块：把已经拿到的物品放进台子，消耗经验，得到一件**完全相同**的复制品（NBT、耐久、附魔、自定义名称完整保留）。
 
 为「同一件物品要反复刷取」的场景准备——典型是拔刀剑这类收集向模组：一把基础刀要继续合成多把，全收集就得把同一把刀刷好几遍。
@@ -46,7 +50,7 @@
 | 1.12.2 | `1.12.2/build.ps1`（javac + SpecialSource，MCP→SRG 重映射，离线可跑） |
 | 1.20.1 | `1.20.1` 下 `gradle build`（ForgeGradle 6 + JDK 17） |
 
-两版资源共用同一套贴图/模型/方块状态蓝图，差异见 `SPEC.md`。
+两版资源共用同一套贴图/模型/方块状态蓝图，差异见 `SPEC.md`；构建细节与 1.12.2 离线链的原因见 `docs/BUILD.md`。
 
 ## 已知事项
 
