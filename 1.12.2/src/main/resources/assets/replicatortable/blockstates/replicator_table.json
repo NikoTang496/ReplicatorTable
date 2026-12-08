@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "replicatortable:replicator_table" },
+    "facing=east": { "model": "replicatortable:replicator_table", "y": 90 },
+    "facing=south": { "model": "replicatortable:replicator_table", "y": 180 },
+    "facing=west": { "model": "replicatortable:replicator_table", "y": 270 }
+  }
+}

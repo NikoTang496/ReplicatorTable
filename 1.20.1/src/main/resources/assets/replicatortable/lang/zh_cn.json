@@ -1,0 +1,11 @@
+{
+  "block.replicatortable.replicator_table": "复制台",
+  "container.replicatortable.replicator_table": "复制台",
+  "itemGroup.replicatortable": "复制台",
+  "message.replicatortable.no_target": "左槽没有物品",
+  "message.replicatortable.output_busy": "请先取走成品",
+  "message.replicatortable.not_enough_xp": "经验不足",
+  "message.replicatortable.blacklisted": "这件物品不允许复制",
+  "message.replicatortable.max_copies": "这件物品的复制次数已用完"
+, "jei.replicatortable.desc": "放入任意物品并消耗经验等级，即可复制出一件与样机完全相同的物品（NBT 完整保留）。"
+}

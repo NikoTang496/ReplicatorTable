@@ -1,0 +1,16 @@
+# 追加映射：javac 在"继承成员"上把 owner 记成子类，主映射表里没有这些条目，
+# 导致运行时 NoSuchMethodError / NoSuchFieldError。这里补上 owner 指定的别名。
+MD: net/minecraft/util/math/BlockPos/getX ()I net/minecraft/util/math/Vec3i/func_177958_n ()I
+MD: net/minecraft/util/math/BlockPos/getY ()I net/minecraft/util/math/Vec3i/func_177956_o ()I
+MD: net/minecraft/util/math/BlockPos/getZ ()I net/minecraft/util/math/Vec3i/func_177952_p ()I
+MD: net/minecraft/entity/EntityLivingBase/getHorizontalFacing ()Lnet/minecraft/util/EnumFacing; net/minecraft/entity/Entity/func_174811_aO ()Lnet/minecraft/util/EnumFacing;
+MD: net/minecraft/entity/EntityLivingBase/getDistanceSq (DDD)D net/minecraft/entity/Entity/func_70092_e (DDD)D
+MD: net/minecraft/entity/player/EntityPlayer/getDistanceSq (DDD)D net/minecraft/entity/Entity/func_70092_e (DDD)D
+MD: net/minecraft/client/entity/EntityPlayerSP/getDistanceSq (DDD)D net/minecraft/entity/Entity/func_70092_e (DDD)D
+FD: net/minecraft/client/entity/EntityPlayerSP/experienceLevel net/minecraft/entity/player/EntityPlayer/field_71068_ca
+FD: net/minecraft/client/entity/EntityPlayerSP/experience net/minecraft/entity/player/EntityPlayer/field_71106_cc
+FD: net/minecraft/client/entity/EntityPlayerSP/experienceTotal net/minecraft/entity/player/EntityPlayer/field_71067_cb
+FD: com/replicatortable/client/GuiReplicatorTable/xSize net/minecraft/client/gui/inventory/GuiContainer/field_146999_f
+FD: com/replicatortable/client/GuiReplicatorTable/ySize net/minecraft/client/gui/inventory/GuiContainer/field_147000_g
+FD: com/replicatortable/client/GuiReplicatorTable/guiLeft net/minecraft/client/gui/inventory/GuiContainer/field_147003_i
+FD: com/replicatortable/client/GuiReplicatorTable/guiTop net/minecraft/client/gui/inventory/GuiContainer/field_147009_r

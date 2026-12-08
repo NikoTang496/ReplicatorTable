@@ -1,0 +1,10 @@
+tile.replicatortable.replicator_table.name=Replicator Table
+container.replicatortable.replicator_table=Replicator Table
+itemGroup.replicatortable=Replicator Table
+
+message.replicatortable.no_target=Nothing to replicate
+message.replicatortable.output_busy=Take the output first
+message.replicatortable.not_enough_xp=Not enough experience
+message.replicatortable.blacklisted=This item cannot be replicated
+message.replicatortable.max_copies=Replication limit reached
+jei.replicatortable.desc=Put any item in and spend experience levels to get an identical copy (full NBT preserved).

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "CSC",
+    "IOI"
+  ],
+  "key": {
+    "D": { "item": "minecraft:diamond" },
+    "C": { "item": "minecraft:crafting_table" },
+    "S": { "item": "minecraft:nether_star" },
+    "I": { "item": "minecraft:iron_block" },
+    "O": { "item": "minecraft:obsidian" }
+  },
+  "result": {
+    "item": "replicatortable:replicator_table",
+    "count": 1
+  }
+}

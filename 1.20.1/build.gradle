@@ -1,0 +1,65 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'java'
+}
+
+version = '0.1.2'
+group = 'com.replicatortable'
+archivesBaseName = 'ReplicatorTable-1.20.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                replicatortable {
+                    source sourceSets.main
+                }
+            }
+        }
+        server {
+            workingDirectory project.file('run')
+            mods {
+                replicatortable {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    // BMCLAPI 的 CDN 节点会直接 reset（硬错误，不会回退），所以只在需要时用；
+    // 常规依赖走中央仓库，Forge 专属件放最后兜底
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://maven.minecraftforge.net' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
+    compileOnly fg.deobf('mezz.jei:jei-1.20.1-forge:15.75.0.244')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'   : 'ReplicatorTable',
+                'Specification-Version' : project.version,
+                'Implementation-Title'  : 'ReplicatorTable',
+                'Implementation-Version': project.version
+        ])
+    }
+}

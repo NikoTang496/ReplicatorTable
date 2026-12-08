@@ -1,0 +1,25 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "replicatortable:block/replicator_table_front",
+    "front": "replicatortable:block/replicator_table_front",
+    "back": "replicatortable:block/replicator_table_back",
+    "side": "replicatortable:block/replicator_table_side",
+    "top": "replicatortable:block/replicator_table_top",
+    "bottom": "replicatortable:block/replicator_table_bottom"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": { "texture": "#bottom", "cullface": "down" },
+        "up": { "texture": "#top", "cullface": "up" },
+        "north": { "texture": "#front", "cullface": "north" },
+        "south": { "texture": "#back", "cullface": "south" },
+        "west": { "texture": "#side", "cullface": "west" },
+        "east": { "texture": "#side", "cullface": "east" }
+      }
+    }
+  ]
+}
