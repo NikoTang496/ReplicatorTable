@@ -491,27 +491,17 @@ com.replicatortable
 放置、GUI 对齐、灰影、tooltip、Shift 搬运、30 级扣经验、NBT 完整复制、关界面退货 —— 全部通过。
 ---
 
-## 20. 双方案贴图（v0.1.1 贴图更新）
+## 20. 两版贴图差异（v0.1.1 起）
 
-按 `贴图包\variants\README.md` 的方案分配：
+两版方块贴图不完全相同，技术差异只有两处：
 
-| 版本 | 方案 | 贴图 | 模型 |
-|---|---|---|---|
-| **1.12.2** | 星核祭坛（宝石与鎏金） | front / back / top / bottom + **side_left / side_right**（左右分纹） | 用 `01_starforge` 的模型：`east` 绑 `side_left`、`west` 绑 `side_right` |
-| **1.20.1** | 秘银机匣（冷钢与星紫） | front / back / side / top / bottom（五张，east/west 共用 `side`） | 沿用原模型 |
-
-### 20.1 blockstate 的模型路径规则（两版不同，踩过两次）
-
-| 版本 | blockstate 里 `model` 该写什么 | 实际解析到 |
+| 项 | 1.12.2 | 1.20.1 |
 |---|---|---|
-| 1.12.2 | `replicatortable:replicator_table`（**不带** `block/`） | `models/block/replicator_table.json`（VariantLoader 会自动补 `block/`） |
-| 1.20.1 | `replicatortable:block/replicator_table`（**必须带** `block/`） | `models/block/replicator_table.json`（全路径，不自动补） |
+| 侧面 | 左右**分纹**：`side_left` / `side_right` 各一张，模型里 `east` 绑左、`west` 绑右 | 左右**共用** `side` 一张，`east`/`west` 都指向 `#side` |
+| blockstate 的 `model` | `replicatortable:replicator_table`（**不带** `block/`，VariantLoader 会自动补） | `replicatortable:block/replicator_table`（**必须写全**） |
 
-写反的表现：
+blockstate 写反的表现：
 - 1.12.2 写带前缀 → `FileNotFoundException: replicatortable:models/block/block/replicator_table.json`
 - 1.20.1 写不带前缀 → `FileNotFoundException: replicatortable:models/replicator_table.json`
 
-### 20.2 侧面的两种模型形态
-
-- 左右分纹（星核祭坛）：模型里 `east`/`west` 各绑一张贴图。因为 blockstate 靠 `y` 旋转复用同一模型，所以**旋转后左右会自动互换**，表现为“站在正面时左手的纹样始终在左手边”。
-- 单侧共用（秘银机匣）：`east`/`west` 都绑 `#side`，两侧同纹。
+左右分纹在游戏里的表现：blockstate 靠 `y` 旋转复用同一模型，所以**旋转后左右会互换**，视觉效果是“站在正面时，左手边的纹样始终在左手边”。

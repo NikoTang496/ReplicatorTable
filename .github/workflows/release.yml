@@ -1,0 +1,94 @@
+name: release
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-1_20_1:
+    name: Build 1.20.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build
+        working-directory: 1.20.1
+        run: gradle build --no-daemon --console=plain
+
+      - name: Collect jar
+        run: |
+          mkdir -p dist
+          cp 1.20.1/build/libs/ReplicatorTable-1.20.1-*.jar dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-1.20.1
+          path: dist/*.jar
+          if-no-files-found: error
+
+  assemble:
+    name: Assemble release
+    needs: [ build-1_20_1 ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar-1.20.1
+          path: dist
+
+      # 1.12.2 走本地离线链，构建产物随仓库提交在 release/ 下
+      - name: Collect 1.12.2 jar
+        run: |
+          shopt -s nullglob
+          files=(release/ReplicatorTable-1.12.2-*.jar)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::release/ 下没有 1.12.2 的 jar——请先本地构建并提交"
+            exit 1
+          fi
+          cp "${files[-1]}" dist/
+
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum *.jar > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Extract changelog section
+        id: notes
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          python3 - "$VER" <<'PY' > notes.md
+          import re, sys, pathlib
+          ver = sys.argv[1]
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## {re.escape(ver)}\s*$(.*?)(?=^## |\Z)", text, re.S | re.M)
+          print((m.group(1).strip() if m else "见 CHANGELOG.md").strip())
+          PY
+          cat notes.md
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: notes.md
+          files: |
+            dist/*.jar
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true

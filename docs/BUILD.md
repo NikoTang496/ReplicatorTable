@@ -29,12 +29,21 @@ gradle build --no-daemon
    需要在 `lib/extra.srg` 里补，否则运行时会 `NoSuchMethodError`。
 
 ```powershell
-# 需要：JDK 8、client-compat-mcp.jar / forge-mcp2.jar、SpecialSource、mcp2srg.srg
-powershell -ExecutionPolicy Bypass -File 1.12.2/build.ps1
+powershell -ExecutionPolicy Bypass -File 1.12.2/build.ps1 `
+  -Jdk      "C:\path\to\jdk8\bin" `
+  -McpJar   "C:\path\to\client-compat-mcp.jar" `
+  -ForgeJar "C:\path\to\forge-mcp2.jar" `
+  -SrgDir   "C:\path\to\srg-dir" `
+  -JeiJar   "C:\path\to\1.12.2-jei_4.13.1.225.jar"
 # 产物：1.12.2/dist/ReplicatorTable-1.12.2-<version>.jar
 ```
 
-`build.ps1` 里的路径是本机绝对路径（`D:\...\port\jdk8` 等），换机器需要改开头的 `$jdk` / `$port` 变量。
+参数也可用环境变量给：`MC_JDK8`、`MC_MCP_JAR`、`MC_FORGE_JAR`、`MC_SRG_DIR`、`MC_JEI_JAR`、`MC_LOG4J_JAR`、`MC_GUAVA_JAR`。
+
+- `-SrgDir` 需要包含：`mcp2srg.srg`、`SpecialSource-1.11.0-shaded.jar`、`client-srg.jar`、`forge-srg.jar`
+- 不传 `-JeiJar` 且找不到 JEI 时，脚本会自动跳过 `jei` 包的源码（jar 里就没有信息页），不会中断构建
+- 版本号默认从 `ReplicatorTableMod.VERSION` 读取，也可用 `-Version 1.2.3` 覆盖
+- `jdk8` 与 MCP jar 约 15 MB，未入库；这些是 MCP 环境产物，可从本机 Forge 1.12.2 安装 + MDK 生成，或向仓库作者索取
 
 ### 为什么没上 CI
 

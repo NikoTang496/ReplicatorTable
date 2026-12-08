@@ -158,23 +158,3 @@ python tools/gen_textures.py
 > 注意：这一包**只含方块贴图**。GUI 底图是另一套东西——1.12.2 的 `Gui.drawTexturedModalRect` 把 UV 写死成 `1/256`，所以 GUI 贴图必须是 **256×256 图集**（内容放左上 176×166），和 16×16 的方块贴图不是一回事。
 
 ---
-
-## 7. 双方案分配（0.1.1 起）
-
-`variants/` 里有两套可选贴图，当前成品按版本分配：
-
-| 版本 | 方案 | 侧面 | 说明 |
-|---|---|---|---|
-| **1.12.2** | 星核祭坛（`variants/01_starforge`） | 左右分纹 `side_left` / `side_right` | 模型里 `east`→`side_left`、`west`→`side_right` |
-| **1.20.1** | 秘银机匣（`variants/02_arcane_engine`） | 单侧共用 `side` | 沿用原模型 |
-
-![两版对照](preview/variants_compare.png)
-
-### 两个版本 blockstate 写法不同（很重要）
-
-| 版本 | `"model"` 取值 |
-|---|---|
-| 1.12.2 | `replicatortable:replicator_table`（不带 `block/`，加载器会自动补） |
-| 1.20.1 | `replicatortable:block/replicator_table`（必须写全） |
-
-写反就是 `FileNotFoundException`：1.12.2 会去找 `models/block/block/...`，1.20.1 会去找 `models/...`（少了 `block/`）。
